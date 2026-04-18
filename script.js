@@ -1,61 +1,56 @@
-let mode = "username";
+function start() {
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("main").classList.remove("hidden");
 
-function setMode(m) {
-  mode = m;
-
-  document.getElementById("input").placeholder =
-    m === "username" ? "Enter username..." :
-    m === "name" ? "Enter full name..." :
-    "Enter phone (628xxx)";
+  createFlowers();
+  createButterflies();
+  createLights();
 }
 
-function createCard(name, url, icon) {
-  return `
-    <div class="card">
-      <div class="icon"><i class="${icon}"></i></div>
-      <h3>${name}</h3>
-      <a href="${url}" target="_blank">Open</a>
-    </div>
-  `;
+// 🌸 bunga
+function createFlowers() {
+  const garden = document.querySelector(".garden");
+
+  setInterval(() => {
+    const flower = document.createElement("div");
+    flower.className = "flower";
+
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDuration = (3 + Math.random() * 5) + "s";
+
+    garden.appendChild(flower);
+
+    setTimeout(() => flower.remove(), 8000);
+  }, 300);
 }
 
-function runSearch() {
-  const input = document.getElementById("input").value;
-  const result = document.getElementById("result");
+// 🦋 kupu-kupu
+function createButterflies() {
+  const garden = document.querySelector(".garden");
 
-  result.innerHTML = "";
+  for (let i = 0; i < 5; i++) {
+    const b = document.createElement("div");
+    b.className = "butterfly";
+    b.innerHTML = "🦋";
 
-  if (mode === "username") {
-    const data = [
-      ["Instagram", `https://instagram.com/${input}`, "fab fa-instagram"],
-      ["TikTok", `https://tiktok.com/@${input}`, "fab fa-tiktok"],
-      ["GitHub", `https://github.com/${input}`, "fab fa-github"],
-      ["Reddit", `https://reddit.com/user/${input}`, "fab fa-reddit"],
-      ["Twitter", `https://twitter.com/${input}`, "fab fa-twitter"]
-    ];
+    b.style.top = Math.random() * 80 + "vh";
+    b.style.animationDuration = (8 + Math.random() * 5) + "s";
 
-    data.forEach(d => result.innerHTML += createCard(...d));
+    garden.appendChild(b);
   }
+}
 
-  else if (mode === "name") {
-    const data = [
-      ["Google", `https://google.com/search?q=${input}`, "fa fa-search"],
-      ["LinkedIn", `https://google.com/search?q=${input}+linkedin`, "fab fa-linkedin"],
-      ["Facebook", `https://google.com/search?q=${input}+facebook`, "fab fa-facebook"],
-      ["Instagram", `https://google.com/search?q=${input}+instagram`, "fab fa-instagram"]
-    ];
+// ✨ lampu kelap-kelip
+function createLights() {
+  const garden = document.querySelector(".garden");
 
-    data.forEach(d => result.innerHTML += createCard(...d));
-  }
+  for (let i = 0; i < 50; i++) {
+    const light = document.createElement("div");
+    light.className = "light";
 
-  else if (mode === "phone") {
-    const data = [
-      ["Google", `https://google.com/search?q=${input}`, "fa fa-search"],
-      ["WhatsApp", `https://wa.me/${input}`, "fab fa-whatsapp"],
-      ["Truecaller", `https://google.com/search?q=${input}+truecaller`, "fa fa-phone"],
-      ["Telegram", `https://google.com/search?q=${input}+telegram`, "fab fa-telegram"]
-    ];
+    light.style.left = Math.random() * 100 + "vw";
+    light.style.top = Math.random() * 100 + "vh";
 
-    data.forEach(d => result.innerHTML += createCard(...d));
+    garden.appendChild(light);
   }
 }
