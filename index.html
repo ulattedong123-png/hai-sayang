@@ -2,35 +2,21 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>OSINT Pro Toolkit</title>
+<title>For You 💖</title>
 <link rel="stylesheet" href="style.css">
-
-<!-- ICON CDN -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
 </head>
 <body>
 
-<div class="app">
+<!-- INTRO -->
+<div id="intro">
+  <h1>💖 Hai Kamu 💖</h1>
+  <button onclick="start()">Klik Untuk Masuk</button>
+</div>
 
-  <h1>🕵️ OSINT PRO TOOLKIT</h1>
-
-  <!-- MODE -->
-  <div class="mode">
-    <button onclick="setMode('username')"><i class="fa fa-user"></i> Username</button>
-    <button onclick="setMode('name')"><i class="fa fa-id-card"></i> Name</button>
-    <button onclick="setMode('phone')"><i class="fa fa-phone"></i> Phone</button>
-  </div>
-
-  <!-- SEARCH -->
-  <div class="search-box">
-    <input type="text" id="input" placeholder="Enter username...">
-    <button onclick="runSearch()"><i class="fa fa-search"></i></button>
-  </div>
-
-  <!-- RESULT -->
-  <div id="result" class="grid"></div>
-
+<!-- MAIN -->
+<div id="main" class="hidden">
+  <h1 class="title">Untuk Kamu Yang Spesial 🌸</h1>
+  <div class="garden"></div>
 </div>
 
 <script src="script.js"></script>
