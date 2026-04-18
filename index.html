@@ -1,24 +1,36 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <title>OSINT Checker</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<title>OSINT Pro Toolkit</title>
+<link rel="stylesheet" href="style.css">
+
+<!-- ICON CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
 </head>
 <body>
 
-<div class="bg"></div>
-
 <div class="app">
-  <h1>OSINT Username Checker</h1>
-  <p class="subtitle">Search digital footprint across platforms</p>
 
-  <div class="search-box">
-    <input type="text" id="username" placeholder="Enter username...">
-    <button onclick="checkUsername()">Search</button>
+  <h1>🕵️ OSINT PRO TOOLKIT</h1>
+
+  <!-- MODE -->
+  <div class="mode">
+    <button onclick="setMode('username')"><i class="fa fa-user"></i> Username</button>
+    <button onclick="setMode('name')"><i class="fa fa-id-card"></i> Name</button>
+    <button onclick="setMode('phone')"><i class="fa fa-phone"></i> Phone</button>
   </div>
 
+  <!-- SEARCH -->
+  <div class="search-box">
+    <input type="text" id="input" placeholder="Enter username...">
+    <button onclick="runSearch()"><i class="fa fa-search"></i></button>
+  </div>
+
+  <!-- RESULT -->
   <div id="result" class="grid"></div>
+
 </div>
 
 <script src="script.js"></script>
