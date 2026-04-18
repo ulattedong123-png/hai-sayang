@@ -1,26 +1,61 @@
-function checkUsername() {
-  const username = document.getElementById("username").value;
+let mode = "username";
+
+function setMode(m) {
+  mode = m;
+
+  document.getElementById("input").placeholder =
+    m === "username" ? "Enter username..." :
+    m === "name" ? "Enter full name..." :
+    "Enter phone (628xxx)";
+}
+
+function createCard(name, url, icon) {
+  return `
+    <div class="card">
+      <div class="icon"><i class="${icon}"></i></div>
+      <h3>${name}</h3>
+      <a href="${url}" target="_blank">Open</a>
+    </div>
+  `;
+}
+
+function runSearch() {
+  const input = document.getElementById("input").value;
   const result = document.getElementById("result");
 
   result.innerHTML = "";
 
-  const sites = [
-    { name: "Instagram", url: "https://instagram.com/" + username },
-    { name: "TikTok", url: "https://tiktok.com/@" + username },
-    { name: "GitHub", url: "https://github.com/" + username },
-    { name: "Reddit", url: "https://reddit.com/user/" + username }
-  ];
+  if (mode === "username") {
+    const data = [
+      ["Instagram", `https://instagram.com/${input}`, "fab fa-instagram"],
+      ["TikTok", `https://tiktok.com/@${input}`, "fab fa-tiktok"],
+      ["GitHub", `https://github.com/${input}`, "fab fa-github"],
+      ["Reddit", `https://reddit.com/user/${input}`, "fab fa-reddit"],
+      ["Twitter", `https://twitter.com/${input}`, "fab fa-twitter"]
+    ];
 
-  sites.forEach(site => {
-    const card = document.createElement("div");
-    card.className = "card";
+    data.forEach(d => result.innerHTML += createCard(...d));
+  }
 
-    card.innerHTML = `
-      <h3>${site.name}</h3>
-      <a href="${site.url}" target="_blank">${site.url}</a>
-      <div class="status">Click to check</div>
-    `;
+  else if (mode === "name") {
+    const data = [
+      ["Google", `https://google.com/search?q=${input}`, "fa fa-search"],
+      ["LinkedIn", `https://google.com/search?q=${input}+linkedin`, "fab fa-linkedin"],
+      ["Facebook", `https://google.com/search?q=${input}+facebook`, "fab fa-facebook"],
+      ["Instagram", `https://google.com/search?q=${input}+instagram`, "fab fa-instagram"]
+    ];
 
-    result.appendChild(card);
-  });
+    data.forEach(d => result.innerHTML += createCard(...d));
+  }
+
+  else if (mode === "phone") {
+    const data = [
+      ["Google", `https://google.com/search?q=${input}`, "fa fa-search"],
+      ["WhatsApp", `https://wa.me/${input}`, "fab fa-whatsapp"],
+      ["Truecaller", `https://google.com/search?q=${input}+truecaller`, "fa fa-phone"],
+      ["Telegram", `https://google.com/search?q=${input}+telegram`, "fab fa-telegram"]
+    ];
+
+    data.forEach(d => result.innerHTML += createCard(...d));
+  }
 }
