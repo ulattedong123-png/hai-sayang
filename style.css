@@ -1,92 +1,87 @@
 body {
   margin: 0;
+  overflow: hidden;
   font-family: 'Segoe UI', sans-serif;
-  background: linear-gradient(135deg, #0f172a, #020617);
+  background: radial-gradient(circle, #1a002b, #000);
   color: white;
-}
-
-.app {
   text-align: center;
-  padding: 40px;
 }
 
-h1 {
-  font-size: 36px;
-  margin-bottom: 30px;
-  background: linear-gradient(to right, #6366f1, #06b6d4);
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-/* MODE */
-.mode button {
-  margin: 5px;
-  padding: 10px 15px;
-  border: none;
-  border-radius: 10px;
-  background: #1e293b;
-  color: white;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.mode button:hover {
-  background: #6366f1;
-}
-
-/* SEARCH */
-.search-box {
-  margin-top: 20px;
-}
-
-input {
-  padding: 12px;
-  width: 260px;
-  border-radius: 10px;
-  border: none;
-  background: #1e293b;
-  color: white;
+/* Intro */
+#intro {
+  position: absolute;
+  width: 100%;
+  top: 40%;
 }
 
 button {
-  padding: 12px;
-  border-radius: 10px;
+  padding: 12px 25px;
   border: none;
-  background: #6366f1;
-  color: white;
+  border-radius: 20px;
+  background: pink;
   cursor: pointer;
+  font-size: 16px;
 }
 
-/* GRID */
-.grid {
-  margin-top: 40px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
+.hidden {
+  display: none;
 }
 
-/* CARD */
-.card {
-  background: #020617;
-  padding: 20px;
-  border-radius: 15px;
-  border: 1px solid #1e293b;
-  transition: 0.3s;
+/* Title */
+.title {
+  margin-top: 20px;
+  font-size: 32px;
+  text-shadow: 0 0 15px pink;
 }
 
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 0 20px rgba(99,102,241,0.6);
+/* Garden */
+.garden {
+  position: absolute;
+  width: 100%;
+  height: 100%;
 }
 
-.icon {
-  font-size: 30px;
-  margin-bottom: 10px;
+/* 🌸 FLOWER */
+.flower {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: pink;
+  border-radius: 50%;
+  box-shadow: 0 0 15px pink;
+  animation: float 6s linear infinite;
 }
 
-.card a {
-  color: #60a5fa;
-  font-size: 13px;
-  display: block;
-  margin-top: 10px;
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* 🦋 BUTTERFLY */
+.butterfly {
+  position: absolute;
+  font-size: 20px;
+  animation: fly 10s linear infinite;
+}
+
+@keyframes fly {
+  0% { transform: translateX(-10vw) translateY(50vh); }
+  100% { transform: translateX(110vw) translateY(10vh); }
+}
+
+/* ✨ LIGHT */
+.light {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 10px white;
+  animation: blink 2s infinite;
+}
+
+@keyframes blink {
+  0%,100% { opacity: 0.2; }
+  50% { opacity: 1; }
 }
